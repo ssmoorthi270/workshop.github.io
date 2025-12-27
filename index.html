@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L - Batch One Day Workshop Follow-up</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .admin-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .admin-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+            background: #764ba2;
+        }
+
+        .form-content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .required {
+            color: #dc3545;
+            margin-left: 3px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .rating-group {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .rating-label {
+            display: block;
+            margin-bottom: 15px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .rating-container {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+            align-items: center;
+        }
+
+        .rating-option {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .rating-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .rating-option .star {
+            font-size: 32px;
+            color: #ddd;
+            transition: all 0.2s;
+            user-select: none;
+        }
+
+        .rating-option input[type="radio"]:checked ~ .star,
+        .rating-option input[type="radio"]:checked ~ .star ~ .star {
+            color: #ffd700;
+        }
+
+        .rating-option:hover .star {
+            color: #ffed4e;
+            transform: scale(1.1);
+        }
+
+        .rating-selected .star {
+            color: #ffd700 !important;
+        }
+
+        .add-skill-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+
+        .add-skill-btn:hover {
+            background: #218838;
+        }
+
+        .remove-skill-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+
+        .remove-skill-btn:hover {
+            background: #c82333;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .modal-content h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .modal-content input {
+            margin-bottom: 15px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .modal-btn.primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .modal-btn.secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+
+        .responses-view {
+            display: none;
+            padding: 40px;
+        }
+
+        .responses-view.active {
+            display: block;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .download-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+
+        .download-btn:hover {
+            background: #218838;
+        }
+
+        .logout-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-left: 10px;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #c82333;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #667eea;
+            font-size: 18px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .form-content {
+                padding: 20px;
+            }
+
+            .admin-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+                top: 15px;
+                right: 15px;
+            }
+
+            .rating-container {
+                gap: 5px;
+            }
+
+            .rating-option .star {
+                font-size: 28px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .header p {
+                font-size: 13px;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            th, td {
+                padding: 8px;
+                min-width: 100px;
+            }
+
+            .modal-content {
+                padding: 20px;
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="admin-btn" id="adminBtn" title="Admin Login">👤</button>
+
+    <div class="container">
+        <!-- Form View -->
+        <div id="formView">
+            <div class="header">
+                <h1>L - Batch One Day Workshop Follow-up</h1>
+                <p>Based on the Activity on 25th December</p>
+            </div>
+
+            <div class="form-content">
+                <div id="alertContainer"></div>
+
+                <form id="workshopForm">
+                    <!-- Section 1: Basic Information -->
+                    <div class="section">
+                        <h2 class="section-title">Section 1: Personal Information & Goals</h2>
+
+                        <div class="form-group">
+                            <label>Name <span class="required">*</span></label>
+                            <input type="text" name="name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Anandham ID <span class="required">*</span> <small>(e.g., A01)</small></label>
+                            <input type="text" name="anandhamId" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>College Name <span class="required">*</span></label>
+                            <input type="text" name="collegeName" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Department <span class="required">*</span></label>
+                            <input type="text" name="department" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>What is your goal? <span class="required">*</span></label>
+                            <textarea name="goal" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Where would I find myself (at my 40th age) <span class="required">*</span></label>
+                            <textarea name="age40" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Where would I find myself (at my 30th age) <span class="required">*</span></label>
+                            <textarea name="age30" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Where would I find myself (at my 25th age) <span class="required">*</span></label>
+                            <textarea name="age25" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Where would I find myself (at 21st age) <span class="required">*</span></label>
+                            <textarea name="age21" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Which emotions or reasons drive you to achieve your goal? <span class="required">*</span></label>
+                            <textarea name="emotions" placeholder="For instance, it can be buy or built own house, new car, reputed person in your district, etc..." required></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Soft Skills -->
+                    <div class="section">
+                        <h2 class="section-title">Section 2: Soft Skills Analysis</h2>
+                        <p style="margin-bottom: 20px; color: #666;">You need to provide 5 strong soft skills required to achieve your goal</p>
+
+                        <div id="softSkillsContainer">
+                            <div class="rating-group">
+                                <label class="rating-label">Soft Skill 1 <span class="required">*</span></label>
+                                <input type="text" name="softSkill1" placeholder="Enter soft skill name" required>
+                                <div class="rating-label" style="margin-top: 15px;">Rate your proficiency (1-10) <span class="required">*</span></div>
+                                <div class="rating-container" id="softSkill1RatingContainer"></div>
+                            </div>
+
+                            <div class="rating-group">
+                                <label class="rating-label">Soft Skill 2 <span class="required">*</span></label>
+                                <input type="text" name="softSkill2" placeholder="Enter soft skill name" required>
+                                <div class="rating-label" style="margin-top: 15px;">Rate your proficiency (1-10) <span class="required">*</span></div>
+                                <div class="rating-container" id="softSkill2RatingContainer"></div>
+                            </div>
+
+                            <div class="rating-group">
+                                <label class="rating-label">Soft Skill 3 <span class="required">*</span></label>
+                                <input type="text" name="softSkill3" placeholder="Enter soft skill name" required>
+                                <div class="rating-label" style="margin-top: 15px;">Rate your proficiency (1-10) <span class="required">*</span></div>
+                                <div class="rating-container" id="softSkill3RatingContainer"></div>
+                            </div>
+
+                            <div class="rating-group">
+                                <label class="rating-label">Soft Skill 4 <span class="required">*</span></label>
+                                <input type="text" name="softSkill4" placeholder="Enter soft skill name" required>
+                                <div class="rating-label" style="margin-top: 15px;">Rate your proficiency (1-10) <span class="required">*</span></div>
+                                <div class="rating-container" id="softSkill4RatingContainer"></div>
+                            </div>
+
+                            <div class="rating-group">
+                                <label class="rating-label">Soft Skill 5 <span class="required">*</span></label>
+                                <input type="text" name="softSkill5" placeholder="Enter soft skill name" required>
+                                <div class="rating-label" style="margin-top: 15px;">Rate your proficiency (1-10) <span class="required">*</span></div>
+                                <div class="rating-container" id="softSkill5RatingContainer"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Technical Skills -->
+                    <div class="section">
+                        <h2 class="section-title">Section 3: Technical Skills Analysis</h2>
+                        <p style="margin-bottom: 20px; color: #666;">Provide at least 2 technical skills (you can add up to 5)</p>
+
+                        <div id="technicalSkillsContainer">
+                            <div class="rating-group">
+                                <label class="rating-label">Technical Skill 1 <span class="required">*</span></label>
+                                <input type="text" name="techSkill1" placeholder="Enter technical skill name" required>
+                                <div class="rating-label" style="margin-top: 15px;">Rate your proficiency (1-10) <span class="required">*</span></div>
+                                <div class="rating-container" id="techSkill1RatingContainer"></div>
+                            </div>
+
+                            <div class="rating-group">
+                                <label class="rating-label">Technical Skill 2 <span class="required">*</span></label>
+                                <input type="text" name="techSkill2" placeholder="Enter technical skill name" required>
+                                <div class="rating-label" style="margin-top: 15px;">Rate your proficiency (1-10) <span class="required">*</span></div>
+                                <div class="rating-container" id="techSkill2RatingContainer"></div>
+                            </div>
+                        </div>
+
+                        <button type="button" class="add-skill-btn" id="addTechSkillBtn">+ Add Technical Skill</button>
+                    </div>
+
+                    <!-- Section 4: Blockers & Breakers -->
+                    <div class="section">
+                        <h2 class="section-title">Section 4: Blocker vs Breaker</h2>
+                        <p style="margin-bottom: 20px; color: #666;">Analyze the challenges and explain how they can be overcome</p>
+
+                        <div class="form-group">
+                            <label>What are the three major blockers that are affecting your goal? <span class="required">*</span></label>
+                            <textarea name="blockers" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>What actions are you going to take to overcome these blockers? <span class="required">*</span></label>
+                            <textarea name="actions" required></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Submit Response</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Responses View (Admin) -->
+        <div id="responsesView" class="responses-view">
+            <div class="header">
+                <h1>Workshop Responses</h1>
+                <p>All submitted responses</p>
+            </div>
+
+            <div style="padding: 20px;">
+                <button class="download-btn" id="downloadBtn">Download as CSV</button>
+                <button class="logout-btn" id="logoutBtn">Logout</button>
+            </div>
+
+            <div id="responsesContainer" class="loading">Loading responses...</div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div class="modal" id="adminModal">
+        <div class="modal-content">
+            <h2>Admin Login</h2>
+            <input type="email" id="adminEmail" placeholder="Email" required>
+            <input type="password" id="adminPassword" placeholder="Password" required>
+            <div class="modal-buttons">
+                <button class="modal-btn secondary" id="cancelBtn">Cancel</button>
+                <button class="modal-btn primary" id="loginBtn">Login</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overwrite Confirmation Modal -->
+    <div class="modal" id="overwriteModal">
+        <div class="modal-content">
+            <h2>Response Already Exists</h2>
+            <p>A response with this Anandham ID already exists. Do you want to overwrite it?</p>
+            <div class="modal-buttons">
+                <button class="modal-btn secondary" id="cancelOverwriteBtn">Cancel</button>
+                <button class="modal-btn primary" id="confirmOverwriteBtn">Yes, Overwrite</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+        import { getFirestore, collection, addDoc, getDocs, query, where, updateDoc, doc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyAOY1ESW68TdwZtMOUW2e6CsUX2qhkb_zw",
+            authDomain: "workshop-bef20.firebaseapp.com",
+            projectId: "workshop-bef20",
+            storageBucket: "workshop-bef20.firebasestorage.app",
+            messagingSenderId: "835095210476",
+            appId: "1:835095210476:web:70c52a8c414e592cbd38c9",
+            measurementId: "G-9QVSF4DSZG"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let techSkillCount = 2;
+        let pendingFormData = null;
+        let existingDocId = null;
+
+        // Generate rating options with stars
+        function generateRatingOptions(name) {
+            let html = '';
+            for (let i = 1; i <= 10; i++) {
+                html += `
+                    <div class="rating-option" data-rating="${i}">
+                        <input type="radio" id="${name}_${i}" name="${name}" value="${i}" required>
+                        <span class="star">☆</span>
+                    </div>
+                `;
+            }
+            return html;
+        }
+
+        // Initialize rating functionality
+        function initializeRatings() {
+            document.querySelectorAll('.rating-container').forEach(container => {
+                const options = container.querySelectorAll('.rating-option');
+                
+                options.forEach((option, index) => {
+                    const radio = option.querySelector('input[type="radio"]');
+                    const star = option.querySelector('.star');
+                    
+                    // Click handler
+                    option.addEventListener('click', function() {
+                        radio.checked = true;
+                        updateStars(container, index + 1);
+                    });
+                    
+                    // Hover handler
+                    option.addEventListener('mouseenter', function() {
+                        highlightStars(container, index + 1);
+                    });
+                });
+                
+                // Reset on mouse leave
+                container.addEventListener('mouseleave', function() {
+                    const checkedRadio = container.querySelector('input[type="radio"]:checked');
+                    if (checkedRadio) {
+                        const rating = parseInt(checkedRadio.value);
+                        updateStars(container, rating);
+                    } else {
+                        resetStars(container);
+                    }
+                });
+            });
+        }
+
+        // Update stars based on selection
+        function updateStars(container, rating) {
+            const options = container.querySelectorAll('.rating-option');
+            options.forEach((option, index) => {
+                const star = option.querySelector('.star');
+                if (index < rating) {
+                    star.textContent = '★';
+                    star.style.color = '#ffd700';
+                } else {
+                    star.textContent = '☆';
+                    star.style.color = '#ddd';
+                }
+            });
+        }
+
+        // Highlight stars on hover
+        function highlightStars(container, rating) {
+            const options = container.querySelectorAll('.rating-option');
+            options.forEach((option, index) => {
+                const star = option.querySelector('.star');
+                if (index < rating) {
+                    star.textContent = '★';
+                    star.style.color = '#ffed4e';
+                } else {
+                    star.textContent = '☆';
+                    star.style.color = '#ddd';
+                }
+            });
+        }
+
+        // Reset all stars
+        function resetStars(container) {
+            const options = container.querySelectorAll('.rating-option');
+            options.forEach(option => {
+                const star = option.querySelector('.star');
+                star.textContent = '☆';
+                star.style.color = '#ddd';
+            });
+        }
+
+        // Initialize rating options on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize soft skills ratings
+            for (let i = 1; i <= 5; i++) {
+                const container = document.getElementById(`softSkill${i}RatingContainer`);
+                if (container) {
+                    container.innerHTML = generateRatingOptions(`softSkill${i}Rating`);
+                }
+            }
+
+            // Initialize technical skills ratings
+            for (let i = 1; i <= 2; i++) {
+                const container = document.getElementById(`techSkill${i}RatingContainer`);
+                if (container) {
+                    container.innerHTML = generateRatingOptions(`techSkill${i}Rating`);
+                }
+            }
+
+            // Initialize rating functionality
+            initializeRatings();
+        });
+
+        // Show alert message
+        function showAlert(message, type = 'success') {
+            const alertContainer = document.getElementById('alertContainer');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.textContent = message;
+            alertContainer.appendChild(alert);
+            setTimeout(() => alert.remove(), 5000);
+        }
+
+        // Add technical skill dynamically
+        document.getElementById('addTechSkillBtn').addEventListener('click', function() {
+            if (techSkillCount >= 5) {
+                showAlert('Maximum 5 technical skills allowed', 'warning');
+                return;
+            }
+
+            techSkillCount++;
+            const container = document.getElementById('technicalSkillsContainer');
+            const skillGroup = document.createElement('div');
+            skillGroup.className = 'rating-group';
+            skillGroup.id = `techSkill${techSkillCount}Group`;
+            skillGroup.innerHTML = `
+                <label class="rating-label">Technical Skill ${techSkillCount}</label>
+                <input type="text" name="techSkill${techSkillCount}" placeholder="Enter technical skill name">
+                <div class="rating-label" style="margin-top: 15px;">Rate your proficiency (1-10)</div>
+                <div class="rating-container" id="techSkill${techSkillCount}RatingContainer">
+                    ${generateRatingOptions('techSkill' + techSkillCount + 'Rating')}
+                </div>
+                <button type="button" class="remove-skill-btn" onclick="removeSkill(${techSkillCount})">- Remove This Skill</button>
+            `;
+            container.appendChild(skillGroup);
+
+            // Re-initialize ratings for the new skill
+            initializeRatings();
+
+            if (techSkillCount >= 5) {
+                this.style.display = 'none';
+            }
+        });
+
+        // Remove technical skill
+        window.removeSkill = function(skillNumber) {
+            const skillGroup = document.getElementById(`techSkill${skillNumber}Group`);
+            if (skillGroup) {
+                skillGroup.remove();
+                techSkillCount--;
+                document.getElementById('addTechSkillBtn').style.display = 'block';
+            }
+        };
+
+        // Form submission
+        document.getElementById('workshopForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+            const data = {
+                timestamp: new Date().toISOString(),
+                name: formData.get('name'),
+                anandhamId: formData.get('anandhamId'),
+                collegeName: formData.get('collegeName'),
+                department: formData.get('department'),
+                goal: formData.get('goal'),
+                age40: formData.get('age40'),
+                age30: formData.get('age30'),
+                age25: formData.get('age25'),
+                age21: formData.get('age21'),
+                emotions: formData.get('emotions'),
+                softSkill1: formData.get('softSkill1'),
+                softSkill1Rating: formData.get('softSkill1Rating'),
+                softSkill2: formData.get('softSkill2'),
+                softSkill2Rating: formData.get('softSkill2Rating'),
+                softSkill3: formData.get('softSkill3'),
+                softSkill3Rating: formData.get('softSkill3Rating'),
+                softSkill4: formData.get('softSkill4'),
+                softSkill4Rating: formData.get('softSkill4Rating'),
+                softSkill5: formData.get('softSkill5'),
+                softSkill5Rating: formData.get('softSkill5Rating'),
+                techSkill1: formData.get('techSkill1'),
+                techSkill1Rating: formData.get('techSkill1Rating'),
+                techSkill2: formData.get('techSkill2'),
+                techSkill2Rating: formData.get('techSkill2Rating'),
+                blockers: formData.get('blockers'),
+                actions: formData.get('actions')
+            };
+
+            // Add optional technical skills
+            for (let i = 3; i <= techSkillCount; i++) {
+                if (formData.get(`techSkill${i}`)) {
+                    data[`techSkill${i}`] = formData.get(`techSkill${i}`);
+                    data[`techSkill${i}Rating`] = formData.get(`techSkill${i}Rating`);
+                }
+            }
+
+            // Check for existing submission
+            try {
+                const q = query(collection(db, 'workshopResponses'), where('anandhamId', '==', data.anandhamId));
+                const querySnapshot = await getDocs(q);
+
+                if (!querySnapshot.empty) {
+                    pendingFormData = data;
+                    existingDocId = querySnapshot.docs[0].id;
+                    document.getElementById('overwriteModal').classList.add('active');
+                    return;
+                }
+
+                await saveFormData(data);
+            } catch (error) {
+                console.error('Error:', error);
+                showAlert('Error submitting form: ' + error.message, 'danger');
+            }
+        });
+
+        // Save form data
+        async function saveFormData(data, isUpdate = false) {
+            try {
+                if (isUpdate && existingDocId) {
+                    await updateDoc(doc(db, 'workshopResponses', existingDocId), data);
+                    showAlert('Response updated successfully!', 'success');
+                } else {
+                    await addDoc(collection(db, 'workshopResponses'), data);
+                    showAlert('Response submitted successfully!', 'success');
+                }
+
+                document.getElementById('workshopForm').reset();
+                pendingFormData = null;
+                existingDocId = null;
+
+                // Reset technical skills to 2
+                const container = document.getElementById('technicalSkillsContainer');
+                while (techSkillCount > 2) {
+                    container.lastChild.remove();
+                    techSkillCount--;
+                }
+                document.getElementById('addTechSkillBtn').style.display = 'block';
+            } catch (error) {
+                console.error('Error:', error);
+                showAlert('Error saving data: ' + error.message, 'danger');
+            }
+        }
+
+        // Overwrite confirmation
+        document.getElementById('confirmOverwriteBtn').addEventListener('click', async function() {
+            document.getElementById('overwriteModal').classList.remove('active');
+            await saveFormData(pendingFormData, true);
+        });
+
+        document.getElementById('cancelOverwriteBtn').addEventListener('click', function() {
+            document.getElementById('overwriteModal').classList.remove('active');
+            pendingFormData = null;
+            existingDocId = null;
+        });
+
+        // Admin login
+        document.getElementById('adminBtn').addEventListener('click', function() {
+            document.getElementById('adminModal').classList.add('active');
+        });
+
+        document.getElementById('cancelBtn').addEventListener('click', function() {
+            document.getElementById('adminModal').classList.remove('active');
+        });
+
+        document.getElementById('loginBtn').addEventListener('click', async function() {
+            const email = document.getElementById('adminEmail').value;
+            const password = document.getElementById('adminPassword').value;
+
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                document.getElementById('adminModal').classList.remove('active');
+                showResponses();
+            } catch (error) {
+                showAlert('Login failed: ' + error.message, 'danger');
+            }
+        });
+
+        // Show responses
+        async function showResponses() {
+            document.getElementById('formView').style.display = 'none';
+            document.getElementById('responsesView').classList.add('active');
+
+            try {
+                const querySnapshot = await getDocs(collection(db, 'workshopResponses'));
+                const responses = [];
+                querySnapshot.forEach((doc) => {
+                    responses.push(doc.data());
+                });
+
+                displayResponsesTable(responses);
+            } catch (error) {
+                document.getElementById('responsesContainer').innerHTML = `<div class="alert alert-danger">Error loading responses: ${error.message}</div>`;
+            }
+        }
+
+        // Display responses as table
+        function displayResponsesTable(responses) {
+            const container = document.getElementById('responsesContainer');
+            
+            if (responses.length === 0) {
+                container.innerHTML = '<p style="text-align: center; padding: 40px; color: #666;">No responses yet.</p>';
+                return;
+            }
+
+            let tableHTML = `
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Name</th>
+                                <th>Anandham ID</th>
+                                <th>College</th>
+                                <th>Department</th>
+                                <th>Goal</th>
+                                <th>Age 40</th>
+                                <th>Age 30</th>
+                                <th>Age 25</th>
+                                <th>Age 21</th>
+                                <th>Emotions/Reasons</th>
+                                <th>Soft Skill 1</th>
+                                <th>SS1 Rating</th>
+                                <th>Soft Skill 2</th>
+                                <th>SS2 Rating</th>
+                                <th>Soft Skill 3</th>
+                                <th>SS3 Rating</th>
+                                <th>Soft Skill 4</th>
+                                <th>SS4 Rating</th>
+                                <th>Soft Skill 5</th>
+                                <th>SS5 Rating</th>
+                                <th>Tech Skill 1</th>
+                                <th>TS1 Rating</th>
+                                <th>Tech Skill 2</th>
+                                <th>TS2 Rating</th>
+                                <th>Tech Skill 3</th>
+                                <th>TS3 Rating</th>
+                                <th>Tech Skill 4</th>
+                                <th>TS4 Rating</th>
+                                <th>Tech Skill 5</th>
+                                <th>TS5 Rating</th>
+                                <th>Blockers</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+
+            responses.forEach(response => {
+                tableHTML += `
+                    <tr>
+                        <td>${new Date(response.timestamp).toLocaleString()}</td>
+                        <td>${response.name || ''}</td>
+                        <td>${response.anandhamId || ''}</td>
+                        <td>${response.collegeName || ''}</td>
+                        <td>${response.department || ''}</td>
+                        <td>${response.goal || ''}</td>
+                        <td>${response.age40 || ''}</td>
+                        <td>${response.age30 || ''}</td>
+                        <td>${response.age25 || ''}</td>
+                        <td>${response.age21 || ''}</td>
+                        <td>${response.emotions || ''}</td>
+                        <td>${response.softSkill1 || ''}</td>
+                        <td>${response.softSkill1Rating || ''}</td>
+                        <td>${response.softSkill2 || ''}</td>
+                        <td>${response.softSkill2Rating || ''}</td>
+                        <td>${response.softSkill3 || ''}</td>
+                        <td>${response.softSkill3Rating || ''}</td>
+                        <td>${response.softSkill4 || ''}</td>
+                        <td>${response.softSkill4Rating || ''}</td>
+                        <td>${response.softSkill5 || ''}</td>
+                        <td>${response.softSkill5Rating || ''}</td>
+                        <td>${response.techSkill1 || ''}</td>
+                        <td>${response.techSkill1Rating || ''}</td>
+                        <td>${response.techSkill2 || ''}</td>
+                        <td>${response.techSkill2Rating || ''}</td>
+                        <td>${response.techSkill3 || ''}</td>
+                        <td>${response.techSkill3Rating || ''}</td>
+                        <td>${response.techSkill4 || ''}</td>
+                        <td>${response.techSkill4Rating || ''}</td>
+                        <td>${response.techSkill5 || ''}</td>
+                        <td>${response.techSkill5Rating || ''}</td>
+                        <td>${response.blockers || ''}</td>
+                        <td>${response.actions || ''}</td>
+                    </tr>
+                `;
+            });
+
+            tableHTML += `
+                        </tbody>
+                    </table>
+                </div>
+            `;
+
+            container.innerHTML = tableHTML;
+        }
+
+        // Download as CSV
+        document.getElementById('downloadBtn').addEventListener('click', async function() {
+            try {
+                const querySnapshot = await getDocs(collection(db, 'workshopResponses'));
+                const responses = [];
+                querySnapshot.forEach((doc) => {
+                    responses.push(doc.data());
+                });
+
+                if (responses.length === 0) {
+                    showAlert('No responses to download', 'warning');
+                    return;
+                }
+
+                // Create CSV content
+                const headers = [
+                    'Timestamp', 'Name', 'Anandham ID', 'College', 'Department', 'Goal',
+                    'Age 40', 'Age 30', 'Age 25', 'Age 21', 'Emotions/Reasons',
+                    'Soft Skill 1', 'SS1 Rating', 'Soft Skill 2', 'SS2 Rating',
+                    'Soft Skill 3', 'SS3 Rating', 'Soft Skill 4', 'SS4 Rating',
+                    'Soft Skill 5', 'SS5 Rating', 'Tech Skill 1', 'TS1 Rating',
+                    'Tech Skill 2', 'TS2 Rating', 'Tech Skill 3', 'TS3 Rating',
+                    'Tech Skill 4', 'TS4 Rating', 'Tech Skill 5', 'TS5 Rating',
+                    'Blockers', 'Actions'
+                ];
+
+                let csvContent = headers.join(',') + '\n';
+
+                responses.forEach(response => {
+                    const row = [
+                        response.timestamp || '',
+                        response.name || '',
+                        response.anandhamId || '',
+                        response.collegeName || '',
+                        response.department || '',
+                        response.goal || '',
+                        response.age40 || '',
+                        response.age30 || '',
+                        response.age25 || '',
+                        response.age21 || '',
+                        response.emotions || '',
+                        response.softSkill1 || '',
+                        response.softSkill1Rating || '',
+                        response.softSkill2 || '',
+                        response.softSkill2Rating || '',
+                        response.softSkill3 || '',
+                        response.softSkill3Rating || '',
+                        response.softSkill4 || '',
+                        response.softSkill4Rating || '',
+                        response.softSkill5 || '',
+                        response.softSkill5Rating || '',
+                        response.techSkill1 || '',
+                        response.techSkill1Rating || '',
+                        response.techSkill2 || '',
+                        response.techSkill2Rating || '',
+                        response.techSkill3 || '',
+                        response.techSkill3Rating || '',
+                        response.techSkill4 || '',
+                        response.techSkill4Rating || '',
+                        response.techSkill5 || '',
+                        response.techSkill5Rating || '',
+                        response.blockers || '',
+                        response.actions || ''
+                    ];
+
+                    // Escape commas and quotes in CSV
+                    const escapedRow = row.map(field => {
+                        const str = String(field);
+                        if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+                            return '"' + str.replace(/"/g, '""') + '"';
+                        }
+                        return str;
+                    });
+
+                    csvContent += escapedRow.join(',') + '\n';
+                });
+
+                // Download CSV file
+                const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+                const link = document.createElement('a');
+                const url = URL.createObjectURL(blob);
+                link.setAttribute('href', url);
+                link.setAttribute('download', `workshop_responses_${new Date().toISOString().split('T')[0]}.csv`);
+                link.style.visibility = 'hidden';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                showAlert('CSV downloaded successfully!', 'success');
+            } catch (error) {
+                showAlert('Error downloading CSV: ' + error.message, 'danger');
+            }
+        });
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', async function() {
+            try {
+                await signOut(auth);
+                document.getElementById('formView').style.display = 'block';
+                document.getElementById('responsesView').classList.remove('active');
+                showAlert('Logged out successfully', 'success');
+            } catch (error) {
+                showAlert('Error logging out: ' + error.message, 'danger');
+            }
+        });
+
+        // Auth state observer
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                showResponses();
+            }
+        });
+    </script>
+</body>
+</html>
